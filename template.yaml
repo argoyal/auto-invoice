@@ -1,0 +1,72 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: >
+  auto-invoice
+
+  Sample SAM Template for auto-invoice
+
+# More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
+Globals:
+  Function:
+    Timeout: 600
+
+Resources:
+  AutoInvoiceFunction:
+    Type: AWS::Serverless::Function # More info about Function Resource: https://github.com/awslabs/serverless-application-model/blob/master/versions/2016-10-31.md#awsserverlessfunction
+    Properties:
+      Environment:
+        Variables:
+          EMAIL_HOSTS: agoyal@calance.com
+          SENDGRID_API_KEY: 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
+          FROM_EMAIL: metabase.atcost@calance.in
+          DOWNLOAD_LINK_VALIDITY: 7
+      PackageType: Image
+      Policies:
+      - AmazonS3FullAccess
+      Architectures:
+        - x86_64
+      ImageUri: autoinvoicefunction:python3.8-v1
+      # Layers:
+      #   - !Ref WkHtmlToPDFLayer
+      Events:
+        S3Event:
+          Type: S3
+          Properties:
+            Bucket: !Ref InvoiceDataBucket
+            Events: s3:ObjectCreated:*
+    Metadata:
+      DockerTag: python3.8-v1
+      DockerContext: ./auto-invoice
+      Dockerfile: Dockerfile
+  InvoiceDataBucket:
+    Type: AWS::S3::Bucket
+    Properties:
+      BucketName: atcost-supplier-invoice-data
+  LambdaInvokePermission:
+    Type: 'AWS::Lambda::Permission'
+    Properties:
+      FunctionName: !GetAtt AutoInvoiceFunction.Arn
+      Action: 'lambda:InvokeFunction'
+      Principal: 's3.amazonaws.com'
+      SourceAccount: !Sub ${AWS::AccountId}
+      SourceArn: !GetAtt InvoiceDataBucket.Arn
+  # WkHtmlToPDFLayer:
+  #   Type: AWS::Serverless::LayerVersion
+  #   Properties:
+  #     LayerName: arn:aws:lambda:ap-south-1:331325725490:layer:wkhtmltopdf:2
+  #     ContentUri: ./auto-invoice/sample/wkhtmltox-0.12.6-4.amazonlinux2_lambda.zip
+
+
+# Outputs:
+#   # ServerlessRestApi is an implicit API created out of Events key under Serverless::Function
+#   # Find out more about other implicit resources you can reference within SAM
+#   # https://github.com/awslabs/serverless-application-model/blob/master/docs/internals/generated_resources.rst#api
+#   HelloWorldApi:
+#     Description: "API Gateway endpoint URL for Prod stage for Hello World function"
+#     Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/hello/"
+#   HelloWorldFunction:
+#     Description: "Hello World Lambda Function ARN"
+#     Value: !GetAtt HelloWorldFunction.Arn
+#   HelloWorldFunctionIamRole:
+#     Description: "Implicit IAM Role created for Hello World function"
+#     Value: !GetAtt HelloWorldFunctionRole.Arn

@@ -1,0 +1,124 @@
+<!doctype html>
+<!-- To run the current sample code in your own environment, copy this to an html page. -->
+
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bootstrap demo</title>
+    <!-- Bootstrap Css -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
+    <style>
+        .small-box {
+            width: 100%;
+            max-width: 800px;
+            border: 2px solid rgb(0, 0, 0);
+        }
+
+        .border-botton-2{
+            border-bottom:2px solid #333333
+        }
+
+        .bottom-text{
+            width: 100%;
+            max-width: 800px;
+        }
+
+        label{
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container pt-4" id="result" >
+    </div>
+
+<!-- Bootstrap js -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/js/bootstrap.bundle.min.js" integrity="sha384-pprn3073KE6tl6bjs2QrFaJGz5/SUsLqktiwsUTF55Jfv3qYSDhgCecCxMW52nD2" crossorigin="anonymous"></script>
+<!-- Jquery -->
+<script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+<!-- JS Render for dynamic templating -->
+<script src="https://www.jsviews.com/download/jsviews.min.js"></script>
+
+<div class="small-box mx-auto">
+<h4 class="text-center border-botton-2">Invoice </h4>
+<div class="inner-box p-1">
+<div class="row">
+    <div class="col-sm-8 vender-details">
+	<div>
+	    <label for="">Name of Vendor:</label> <span>{{ vendor }}</span>
+	   </div>
+	   <div>
+	    <label for="">Address:</label> <span>{{ address }}</span>
+	   </div>
+	   <div>
+	    <label for=""> Mobile No:</label> <span>{{ contact }}</span>
+	</div>
+
+	<div class="bill-to mt-4">
+	    <label for="">Bill To:</label>
+	    <p>AtCost Technolgy & Services Pvt Ltd Gurgaon Haryana</p>
+	</div>
+    </div>
+    <div class="col-sm-4  invoice-detail text-left">
+	   <div>
+	    <label for="">Inv No:</label> <span>{{ invoice_number }}</span>
+	   </div>
+	    <div>
+		<label for="">Date:</label> <span>{{ invoice_date }}</span>
+	    </div>
+
+    </div>
+</div>
+<!-- table section -->
+<div class="row">
+    <div class="col-sm-12">
+	    <table class="table table-sm table-bordered table-striped">
+		<thead>
+		  <tr>
+		    <th scope="col">#</th>
+		    <th scope="col">Description of Goods</th>
+		    <th scope="col">Hsn Code</th>
+		    <th scope="col">Qty</th>
+		    <th scope="col">Rate</th>
+		    <th scope="col">Amount</th>
+		  </tr>
+		</thead>
+		<tbody>
+			{% for item in items %}
+			    <tr>
+				<th scope="row">{{ item.sno }}</th>
+				<td>{{ item.product_name }}</td>
+				<td>{{ item.hsn_code }}</td>
+				<td>{{ item.product_qty }}</td>
+				<td>{{ item.product_rate }}</td>
+				<td>{{ item.product_total }}</td>
+			    </tr>
+			{% endfor %}
+		</tbody>
+		<tfoot>
+		    <tr>
+			<td colspan="5" class="text-center">Total</td>
+			<td>{{ invoice_total }}</td>
+		      </tr>
+		  </tfoot>
+	      </table>
+    </div>
+</div>
+<!-- table ends -->
+<div class="row mt-2">
+    <div class="col-sm-6">
+	<p>Signature of Receiver
+	</p>
+    </div>
+    <div class="col-sm-6">
+    	<p><label for="">For {{ vendor }}</label></p>
+	<p> <label for="">Signature</label></p>
+    </div>
+</div>
+</div>
+</div>
+<p class="bottom-text mx-auto">This is computer generated Invoice hence signature not required</p>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+version = 0.1
+[default]
+[default.deploy]
+[default.deploy.parameters]
+stack_name = "auto-invoicing"
+s3_bucket = "aws-sam-cli-managed-default-samclisourcebucket-1jekhw6nh9fbs"
+s3_prefix = "auto-invoicing"
+region = "ap-southeast-1"
+capabilities = "CAPABILITY_IAM"
+image_repositories = ["AutoInvoiceFunction=331325725490.dkr.ecr.ap-southeast-1.amazonaws.com/autoinvoicing81dae444/autoinvoicefunction86556356repo"]

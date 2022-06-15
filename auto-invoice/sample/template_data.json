@@ -1,0 +1,48 @@
+[
+	{
+		"vendor": "Jamal Fruit Vendor",
+		"address": "test address, good mall, sector 102",
+		"contact": "6666666666",
+		"invoice_number": "04-06-2022-25",
+		"invoice_date": "04-06-2022",
+		"invoice_total": 750,
+		"items": [{
+			"sno": 1,
+			"product_name": "Mango",
+			"hsn_code": "A2022",
+			"product_qty": 5,
+			"product_rate": 25,
+			"product_total": 125
+		}, {
+			"sno": 2,
+			"product_name": "Apple",
+			"hsn_code": "A2087",
+			"product_qty": 5,
+			"product_rate": 125,
+			"product_total": 625 
+		}]
+	},
+	{
+		"vendor": "Junawala Veggie Vendor",
+		"address": "ABC 4th Floor, Block, sector 105",
+		"contact": "8888888888",
+		"invoice_number": "04-06-2022-26",
+		"invoice_date": "04-06-2022",
+		"invoice_total": 900,
+		"items": [{
+			"sno": 1,
+			"product_name": "Kaddu",
+			"hsn_code": "A1023",
+			"product_qty": 10,
+			"product_rate": 50,
+			"product_total": 500
+		}, {
+			"sno": 2,
+			"product_name": "Ladyfinger",
+			"hsn_code": "A1025",
+			"product_qty": 2,
+			"product_rate": 200,
+			"product_total": 400 
+		}]
+	}
+]
