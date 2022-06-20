@@ -20,6 +20,9 @@ Resources:
           SENDGRID_API_KEY: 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
           FROM_EMAIL: metabase.atcost@calance.in
           DOWNLOAD_LINK_VALIDITY: 7
+          SGST_PERCENT: 0
+          CGST_PERCENT: 0
+          IGST_PERCENT: 0
       PackageType: Image
       Policies:
       - AmazonS3FullAccess

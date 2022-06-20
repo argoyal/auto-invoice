@@ -13,7 +13,7 @@ def send_sendgrid_mail(doc_name, download_url):
     <p>Your invoices for data file <strong>{}</strong>
      are ready and can be download from <a href="{}">here</a>
      </p>.<br>
-    <p>Please not the download link is valid for {} days</p>
+    <p>Please note the download link is valid for {} days</p>
     """
 
     to_emails = os.environ.get('EMAIL_HOSTS').split(",")
