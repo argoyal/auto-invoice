@@ -5,13 +5,13 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Bootstrap demo</title>
+    <title>Invoice cum Inward Supply</title>
     <!-- Bootstrap Css -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.0-beta1/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-0evHe/X+R7YkIZDRvuzKMRqM+OrBnVFBL6DOitfPri4tjfHxaWutUpFmBp4vmVor" crossorigin="anonymous">
     <style>
         .small-box {
             width: 100%;
-            max-width: 800px;
+            max-width: 1000px;
             border: 2px solid rgb(0, 0, 0);
         }
 
@@ -21,12 +21,15 @@
 
         .bottom-text{
             width: 100%;
-            max-width: 800px;
+            max-width: 1000px;
         }
 
         label{
             font-weight: bold;
         }
+		.bill-to label, .ship-to label{width: 125px;}
+		.sub-head{border:2px solid #000000}
+		.d-ib{display: inline-block;}
     </style>
 </head>
 <body>
@@ -41,45 +44,99 @@
 <script src="https://www.jsviews.com/download/jsviews.min.js"></script>
 
 <div class="small-box mx-auto">
-<h4 class="text-center border-botton-2">Invoice </h4>
+<h4 class="text-center border-botton-2">Invoice cum Inward Supply </h4>
 <div class="inner-box p-1">
 <div class="row">
-    <div class="col-sm-8 vender-details">
+	<!-- vendor section Starts -->
+    <div class="col-sm-7 vender-details">
 	<div>
-	    <label for="">Name of Vendor:</label> <span>{{ vendor }}</span>
+	    <label for="">Name of Supplier:</label> <span>{{ vendor }}</span>
 	   </div>
 	   <div>
 	    <label for="">Address:</label> <span>{{ address }}</span>
 	   </div>
 	   <div>
 	    <label for=""> Mobile No:</label> <span>{{ contact }}</span>
-	</div>
+	   </div>
 
-	<div class="bill-to mt-4">
-	    <label for="">Bill To:</label>
-	    <p>AtCost Technolgy & Services Pvt Ltd Gurgaon Haryana</p>
-	</div>
-    </div>
-    <div class="col-sm-4  invoice-detail text-left">
+	
+    </div><!-- vendor section Ends -->
+	<!-- invoice section Starts -->
+    <div class="col-sm-5  invoice-detail text-left">
 	   <div>
 	    <label for="">Inv No:</label> <span>{{ invoice_number }}</span>
 	   </div>
 	    <div>
 		<label for="">Date:</label> <span>{{ invoice_date }}</span>
 	    </div>
+		<div>
+			<label for="">Tax payable under Reverse Charge:</label> <span>No</span>			
+		</div>
+		<div>
+			<label for="">Mode of Transport:</label> <span>By Road</span>
+		</div>
+		<div>
+			<label for="">Place of Supply:</label> <span>Haryana (06)</span>
+		</div>
 
-    </div>
+    </div><!-- invoice section Ends -->
 </div>
-<!-- table section -->
+<div class="row my-4">
+	<!-- Bill to section Starts-->
+	<div class="col-sm-6 bill-to">
+		
+			<h6 class="fw-bold sub-head p-1">Billed to</h6>
+			<div>
+				<label for="">Name:</label><span>AtCost Technolgy & Services Pvt Ltd</span>
+			</div>			
+			<div class="row">	
+				<div class="col-sm-3">
+					<label for="">Address:</label>
+				</div>	
+				<div class="col-sm-9">
+					<span class="d-ib">Plot No. F- 26,27 & 27A,  Sushant Lok Phase 2,<br/>Gurugram, Haryana-122002.</span>
+				</div>
+			</div>
+			<div>				
+				<label for="">State and Code:</label><span>Haryana (06)</span>
+			</div>
+			<div>				
+				<label for="">GSTIN: </label><span>06AANCA8741L1Z6</span>
+			</div>		
+	</div><!-- bill to section Ends-->
+	<!-- Ship to section Starts-->
+	<div class="col-sm-6 ship-to">
+		<h6 class="fw-bold sub-head p-1">Shipped to</h6>
+			<div>
+				<label for="">Name:</label><span>AtCost Technolgy & Services Pvt Ltd</span>
+			</div>			
+			<div class="row">	
+				<div class="col-sm-3">
+					<label for="">Address:</label>
+				</div>	
+				<div class="col-sm-9">
+					<span class="d-ib">Plot No. F- 26,27 & 27A,  Sushant Lok Phase 2,<br/>Gurugram, Haryana-122002.</span>
+				</div>
+			</div>
+			<div>				
+				<label for="">State and Code:</label><span>Haryana (06)</span>
+			</div>
+			<div>				
+				<label for="">GSTIN: </label><span>06AANCA8741L1Z6</span>
+			</div>
+	</div><!-- Ship to section Ends-->
+
+</div>
+<!-- table section Starts-->
 <div class="row">
     <div class="col-sm-12">
-	    <table class="table table-sm table-bordered table-striped">
+	    <table class="table table-sm table-bordered table-striped mb-0">
 		<thead>
 		  <tr>
 		    <th scope="col">#</th>
 		    <th scope="col">Description of Goods</th>
-		    <th scope="col">Hsn Code</th>
-		    <th scope="col">Qty</th>
+		    <th scope="col">HSN Code</th>
+		    <th scope="col">Qty (UQC)</th>
 		    <th scope="col">Rate</th>
 		    <th scope="col">Amount</th>
 		  </tr>
@@ -96,24 +153,72 @@
 			    </tr>
 			{% endfor %}
 		</tbody>
-		<tfoot>
+		<!-- <tfoot>
 		    <tr>
 			<td colspan="5" class="text-center">Total</td>
 			<td>{{ invoice_total }}</td>
 		      </tr>
-		  </tfoot>
+		  </tfoot> -->
 	      </table>
     </div>
+</div><!-- table ends -->
+<div class="row">
+	<div class="col-sm-6">
+		<div class="mb-5 pb-5">
+			<label for="">Declarations:</label>
+		<p>The particulars given above are true and correct.</p>
+		</div>
+		<div>
+			<p class="fw-bold pt-5 mt-5">({{ invoice_total_words }})</p>
+		</div>
+	</div>
+	<div class="col-sm-6">
+		<table class="table table-sm table-bordered">
+			
+			<tbody>				
+					<tr>					
+						<td class="fw-bold">Taxable Value (Rs.)</td>					
+						<td class="fw-bold">{{ taxable_value }}</td>
+					</tr>	
+					<tr>					
+						<td>SGST/UT</td>					
+						<td>{{ sgst_total }}</td>
+					</tr>
+					<tr>					
+						<td>CGST</td>					
+						<td>{{ cgst_total }}</td>
+					</tr>
+					<tr>					
+						<td>IGST</td>					
+						<td>{{ igst_total }}</td>
+					</tr>
+					<tr>					
+						<td>Loading/Unloading</td>					
+						<td>{{ loading_unloading_total }}</td>
+					</tr>
+					<tr>					
+						<td>Freight</td>					
+						<td>{{ freight_total }}</td>
+					</tr>
+					<tr>					
+						<td class="fw-bold">Total Value of Invoice</td>					
+						<td class="fw-bold">{{ invoice_total }}</td>
+					</tr>
+						
+			
+			</tbody>
+			
+			  </table>
+	</div>
 </div>
-<!-- table ends -->
 <div class="row mt-2">
     <div class="col-sm-6">
-	<p>Signature of Receiver
-	</p>
+	<!-- <p>Signature of Receiver
+	</p> -->
     </div>
-    <div class="col-sm-6">
-    	<p><label for="">For {{ vendor }}</label></p>
-	<p> <label for="">Signature</label></p>
+    <div class="col-sm-6 text-center">
+    	<p><label for="">For AtCost Technology and Services Pvt Ltd</label></p>
+	<p> <label for="">Authorised Signatory</label></p>
     </div>
 </div>
 </div>
