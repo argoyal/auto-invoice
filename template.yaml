@@ -37,6 +37,11 @@ Resources:
           Properties:
             Bucket: !Ref InvoiceDataBucket
             Events: s3:ObjectCreated:*
+            Filter:
+              S3Key:
+                Rules:
+                  - Name: suffix
+                    Value: '.xls'
     Metadata:
       DockerTag: python3.8-v1
       DockerContext: ./auto-invoice
