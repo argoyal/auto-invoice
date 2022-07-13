@@ -4,6 +4,23 @@ Description: >
   auto-invoice
 
   Sample SAM Template for auto-invoice
+  
+Parameters:
+
+  EMAILHOSTS:
+    Type: String
+  SENDGRIDAPIKEY:
+    Type: String
+  FROMEMAIL:
+    Type: String
+  DOWNLOADLINKVALIDITY:
+    Type: Number
+  SGSTPERCENT:
+    Type: Number
+  CGSTPERCENT:
+    Type: Number
+  IGSTPERCENT:
+    Type: Number
 
 # More info about Globals: https://github.com/awslabs/serverless-application-model/blob/master/docs/globals.rst
 Globals:
@@ -16,13 +33,13 @@ Resources:
     Properties:
       Environment:
         Variables:
-          EMAIL_HOSTS: agoyal@calance.com
-          SENDGRID_API_KEY: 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
-          FROM_EMAIL: metabase.atcost@calance.in
-          DOWNLOAD_LINK_VALIDITY: 7
-          SGST_PERCENT: 0
-          CGST_PERCENT: 0
-          IGST_PERCENT: 0
+          EMAIL_HOSTS: !Ref EMAILHOSTS
+          SENDGRID_API_KEY: !Ref SENDGRIDAPIKEY
+          FROM_EMAIL: !Ref FROMEMAIL
+          DOWNLOAD_LINK_VALIDITY: !Ref DOWNLOADLINKVALIDITY
+          SGST_PERCENT: !Ref SGSTPERCENT
+          CGST_PERCENT: !Ref CGSTPERCENT
+          IGST_PERCENT: !Ref IGSTPERCENT
       PackageType: Image
       Policies:
       - AmazonS3FullAccess

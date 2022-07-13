@@ -1,0 +1,42 @@
+name: SAM Application CI-CD
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  sam-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v2
+      - uses: actions/setup-python@v2
+      - uses: aws-actions/setup-sam@v1
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: ${{ secrets.AWS_DEFAULT_REGION }}
+      
+      - name: SAM Build
+        run: sam build --use-container 
+               
+      - name: SAM Deploy
+        run: |
+             sam deploy --stack-name ${{ secrets.STACK_NAME }} --s3-bucket ${{ secrets.S3_BUCKET_NAME }} \
+             --image-repository ${{ secrets.IMAGE_REPOSITORY }} \
+             --region ${{ secrets.AWS_DEFAULT_REGION }} \
+             --s3-prefix ${{ secrets.S3_PREFIX }} \
+             --capabilities CAPABILITY_IAM \
+             --parameter-overrides \
+              'ParameterKey=EMAILHOSTS,ParameterValue=${{ secrets.EMAIL_HOSTS }} \
+               ParameterKey=SENDGRIDAPIKEY,ParameterValue=${{ secrets.SENDGRID_API_KEY }} \
+               ParameterKey=FROMEMAIL,ParameterValue=${{ secrets.FROM_EMAIL }} \
+               ParameterKey=DOWNLOADLINKVALIDITY,ParameterValue=${{ secrets.DOWNLOAD_LINK_VALIDITY }} \
+               ParameterKey=SGSTPERCENT,ParameterValue=${{ secrets.SGST_PERCENT }} \
+               ParameterKey=CGSTPERCENT,ParameterValue=${{ secrets.CGST_PERCENT }} \
+               ParameterKey=IGSTPERCENT,ParameterValue=${{ secrets.IGST_PERCENT }}' \
+               --no-fail-on-empty-changeset
+             
+             
+             
